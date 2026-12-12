@@ -101,6 +101,19 @@ return [
     ],
 
     // ------------------------------------------------------------------
+    // Sesi pengunjung (tabel sessions)
+    // ------------------------------------------------------------------
+    'sessions' => [
+        // true = bot, crawler, dan pratinjau link tidak menyimpan sesi ke database (lihat SkipSessionForBots).
+        'bot_sessionless' => (bool) env('BOT_SESSIONLESS', true),
+
+        // Sesi tamu (belum login) yang tidak aktif lebih dari sekian hari dihapus otomatis sekali sehari.
+        // Isi 0 untuk mematikan. Sesi admin tidak pernah disentuh. Catatan: pengunjung yang kembali setelah
+        // masa ini dihitung sebagai pengunjung baru di analitik.
+        'guest_retention_days' => (int) env('GUEST_SESSION_DAYS', 30),
+    ],
+
+    // ------------------------------------------------------------------
     // Social proof di halaman detail akun (angka nyata dari tabel visitor_events)
     // ------------------------------------------------------------------
     'social_proof' => [

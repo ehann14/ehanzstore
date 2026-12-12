@@ -9,7 +9,7 @@ use Illuminate\Support\Facades\Cache;
 use Throwable;
 
 /**
- * Tugas berkala toko: Hot Deal berakhir, booking kedaluwarsa, pengingat admin, dan akun terjadwal tayang.
+ * Tugas berkala toko: Hot Deal berakhir, booking kedaluwarsa, pengingat admin, akun terjadwal tayang, dan pembersihan sesi tamu harian.
  *
  * Dulu keempatnya dijalankan di SETIAP request (middleware ExpireHotDeals). Sekarang:
  *  - Cron `schedule:run` (command `store:housekeeping`, tiap menit) = jalur utama.
@@ -34,6 +34,7 @@ class PeriodicTasks
             fn () => Booking::expireOverdue(),           // booking lewat batas waktu dilepas otomatis
             fn () => AccountReminders::runThrottled(),   // pengingat ss spek & Gmail bisa diganti (sebelum publishDue)
             fn () => CocAccount::publishDue(),           // akun draft yang jadwal tayangnya tiba diterbitkan
+            fn () => SessionPruner::pruneGuestsDaily(),  // sesi tamu lama dihapus, maksimal sekali sehari
         ] as $task) {
             try {
                 $task();
