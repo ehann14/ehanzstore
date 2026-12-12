@@ -15,3 +15,8 @@ Schedule::command('visitors:prune')->dailyAt('03:00')->withoutOverlapping();
 // Pengingat ss spek sebelum tayang & Gmail bisa diganti. Opsional bila ada cron `schedule:run`;
 // tanpa cron, middleware ExpireHotDeals sudah menjalankannya (maks 1x per menit saat ada request).
 Schedule::command('accounts:remind')->everyMinute()->withoutOverlapping();
+
+// Tugas berkala toko (Hot Deal berakhir, booking kedaluwarsa, akun terjadwal tayang, pengingat admin).
+// Jalur utama. Set HOUSEKEEPING_CRON=true di .env setelah cron `schedule:run` aktif supaya request pengunjung
+// tidak ikut menjalankannya (middleware ExpireHotDeals tetap jadi cadangan bila cron berhenti).
+Schedule::command('store:housekeeping')->everyMinute()->withoutOverlapping();

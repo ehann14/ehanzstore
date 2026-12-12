@@ -87,6 +87,20 @@ return [
     'consign_listing_days' => (int) env('CONSIGN_LISTING_DAYS', 30),
 
     // ------------------------------------------------------------------
+    // Tugas berkala (Hot Deal berakhir, booking kedaluwarsa, akun terjadwal tayang, pengingat admin)
+    // ------------------------------------------------------------------
+    'housekeeping' => [
+        // Jalur cadangan lewat request pengunjung: dijalankan paling sering sekali per sekian detik.
+        'interval_seconds' => (int) env('HOUSEKEEPING_INTERVAL', 30),
+
+        // true = cron `schedule:run` sudah aktif; request pengunjung berhenti menjalankan tugas selama cron masih berdetak.
+        'cron' => (bool) env('HOUSEKEEPING_CRON', false),
+
+        // Cron dianggap mati bila detak terakhirnya lebih lama dari ini (detik); jalur cadangan aktif lagi.
+        'cron_stale_seconds' => (int) env('HOUSEKEEPING_CRON_STALE', 300),
+    ],
+
+    // ------------------------------------------------------------------
     // Social proof di halaman detail akun (angka nyata dari tabel visitor_events)
     // ------------------------------------------------------------------
     'social_proof' => [

@@ -2,36 +2,26 @@
 
 namespace App\Http\Middleware;
 
-use App\Models\Booking;
-use App\Models\CocAccount;
-use App\Support\AccountReminders;
+use App\Support\PeriodicTasks;
 use Closure;
 use Illuminate\Http\Request;
 use Throwable;
 
 /**
- * Mengakhiri Hot Deal yang masa berlakunya sudah lewat, tanpa cron:
- * setiap ada request, satu query ringan mengembalikan harga ke harga normal
- * dan menghapus label Hot Deal pada promo yang sudah berakhir.
- * Jika tidak ada promo yang berakhir, query tidak menulis apa pun.
+ * Pintu masuk tugas berkala (Hot Deal berakhir, booking kedaluwarsa, pengingat admin, jadwal tayang akun).
  *
- * Cara yang sama dipakai untuk jadwal tayang akun (publish_at): akun draft yang
- * jadwalnya sudah tiba diterbitkan otomatis.
+ * Logika sebenarnya ada di App\Support\PeriodicTasks. Middleware ini hanya jalur cadangan untuk hosting
+ * tanpa cron: pada request GET tugas dibatasi satu kali per interval (config store.housekeeping),
+ * bukan lagi di setiap request.
  */
 class ExpireHotDeals
 {
     public function handle(Request $request, Closure $next)
     {
-        if (! $request->is('uploads/*', 'track/event', 'up')) {
-            try {
-                CocAccount::expireHotDeals();
-                Booking::expireOverdue(); // booking yang lewat batas waktu dilepas otomatis
-                AccountReminders::runThrottled(); // pengingat ss spek & Gmail bisa diganti (harus sebelum publishDue)
-                CocAccount::publishDue(); // akun draft yang jadwal tayangnya tiba diterbitkan otomatis
-            } catch (Throwable $e) {
-                // Mis. kolom belum ada karena migrasi belum dijalankan: jangan sampai situs ikut error.
-                report($e);
-            }
+        try {
+            PeriodicTasks::maybeRun($request);
+        } catch (Throwable $e) {
+            report($e); // jangan sampai situs ikut error
         }
 
         return $next($request);
