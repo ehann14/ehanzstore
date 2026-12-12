@@ -3,6 +3,7 @@
 namespace App\Providers;
 
 use App\Models\StoreSetting;
+use App\Support\HomeCache;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
 
@@ -16,6 +17,9 @@ class AppServiceProvider extends ServiceProvider
 
     public function boot(): void
     {
+        // Cache data beranda dibuang otomatis saat akun, foto, transaksi, ulasan, atau banner berubah.
+        HomeCache::registerListeners();
+
         // Kontak toko dibagikan ke layout publik. Nilainya dibaca dari store_settings
         // (bisa diubah Super Admin), dengan nilai bawaan jika belum diatur.
         $contact = null;

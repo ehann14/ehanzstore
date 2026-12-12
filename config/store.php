@@ -114,6 +114,18 @@ return [
     ],
 
     // ------------------------------------------------------------------
+    // Cache data beranda (lihat App\Support\HomeCache)
+    // ------------------------------------------------------------------
+    'home_cache' => [
+        // false = beranda selalu membaca database seperti dulu.
+        'enabled' => (bool) env('HOME_CACHE_ENABLED', true),
+
+        // Detik. Perubahan oleh admin langsung terlihat (cache dibuang otomatis); TTL ini hanya pengaman
+        // untuk perubahan karena waktu (Hot Deal habis, jadwal banner). 0 = matikan.
+        'ttl' => (int) env('HOME_CACHE_TTL', 60),
+    ],
+
+    // ------------------------------------------------------------------
     // Social proof di halaman detail akun (angka nyata dari tabel visitor_events)
     // ------------------------------------------------------------------
     'social_proof' => [

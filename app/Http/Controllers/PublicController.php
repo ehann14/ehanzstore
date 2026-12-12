@@ -6,6 +6,7 @@ use App\Models\Banner;
 use App\Models\CocAccount;
 use App\Models\Review;
 use App\Models\VisitorEvent;
+use App\Support\HomeCache;
 use App\Support\SocialProof;
 use App\Support\Uploads;
 use Illuminate\Http\Request;
@@ -16,6 +17,13 @@ class PublicController extends Controller
      * Halaman utama: banner slider di atas, daftar akun dijual di bawahnya.
      */
     public function home()
+    {
+        // Data beranda di-cache singkat (HomeCache); hal per-pengunjung tetap dihitung di view.
+        return view('public.home', HomeCache::remember(fn () => $this->homeData()));
+    }
+
+    /** Semua data beranda (tanpa render view). Dibungkus cache pendek oleh home(). */
+    private function homeData(): array
     {
         $banners = Banner::active()->get();
 
@@ -57,7 +65,7 @@ class PublicController extends Controller
         // Rating rata-rata + jumlah akun terjual (dari tabel reviews dan sales)
         $stats = Review::publicStats();
 
-        return view('public.home', compact(
+        return compact(
             'banners',
             'hotDeals',
             'featuredAccounts',
@@ -69,7 +77,7 @@ class PublicController extends Controller
             'totalAvailableClans',
             'testimonials',
             'stats'
-        ));
+        );
     }
 
     /** Listing tersedia (terbit & belum terjual) untuk satu jenis, terbaru dulu. */

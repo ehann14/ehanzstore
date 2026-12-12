@@ -53,6 +53,7 @@ class Housekeeping
 
         try {
             Artisan::call('cache:clear');
+            HomeCache::flush();
             $out['Cache aplikasi'] = 'dikosongkan';
         } catch (Throwable $e) {
             report($e);

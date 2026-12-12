@@ -30,10 +30,10 @@ class PeriodicTasks
     public static function run(): void
     {
         foreach ([
-            fn () => CocAccount::expireHotDeals(),
+            fn () => HomeCache::flushIf(CocAccount::expireHotDeals()),  // query massal: lewati event model
             fn () => Booking::expireOverdue(),           // booking lewat batas waktu dilepas otomatis
             fn () => AccountReminders::runThrottled(),   // pengingat ss spek & Gmail bisa diganti (sebelum publishDue)
-            fn () => CocAccount::publishDue(),           // akun draft yang jadwal tayangnya tiba diterbitkan
+            fn () => HomeCache::flushIf(CocAccount::publishDue()), // akun draft yang jadwal tayangnya tiba diterbitkan
             fn () => SessionPruner::pruneGuestsDaily(),  // sesi tamu lama dihapus, maksimal sekali sehari
         ] as $task) {
             try {
