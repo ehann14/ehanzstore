@@ -7,6 +7,7 @@ use App\Models\CocAccount;
 use App\Models\Review;
 use App\Models\VisitorEvent;
 use App\Support\HomeCache;
+use App\Support\SearchTerm;
 use App\Support\SocialProof;
 use App\Support\Uploads;
 use Illuminate\Http\Request;
@@ -114,12 +115,14 @@ class PublicController extends Controller
             ->orderByRaw("sale_status = 'available' desc");
 
         // Pencarian berdasarkan nama atau kode akun
-        if ($request->filled('search')) {
-            $search = $request->input('search');
+        $search = SearchTerm::clean($request->input('search'));
 
-            $query->where(function ($q) use ($search) {
-                $q->where('name', 'like', '%' . $search . '%')
-                  ->orWhere('account_code', 'like', '%' . $search . '%');
+        if ($search !== '') {
+            $like = SearchTerm::contains($search);
+
+            $query->where(function ($q) use ($like) {
+                $q->where('name', 'like', $like)
+                  ->orWhere('account_code', 'like', $like);
             });
         }
 

@@ -14,7 +14,7 @@
             <!-- Tab jenis: Semua / Akun / Clan -->
             <div class="inline-flex p-1 rounded-2xl glass-strong border border-white/10">
                 @foreach(['' => 'Semua', 'account' => 'Akun COC', 'clan' => 'Clan COC'] as $key => $label)
-                    <a href="{{ route('catalog', array_filter(['type' => $key, 'search' => request('search'), 'sort' => request('sort')])) }}"
+                    <a href="{{ route('catalog', array_filter(['type' => $key, 'search' => \App\Support\SearchTerm::clean(request('search')), 'sort' => request('sort')])) }}"
                        class="px-4 sm:px-6 py-2 rounded-xl text-xs sm:text-sm font-semibold transition {{ ($type ?? '') === (string) $key ? 'bg-electric text-white shadow-lg shadow-electric/25' : 'text-slate-400 hover:text-white' }}">
                         {{ $label }}
                     </a>
@@ -32,7 +32,7 @@
                 <svg class="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-500 group-focus-within:text-electric transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
                 <form action="{{ route('catalog') }}" method="GET" class="w-full">
                     @foreach(request()->except(['search', 'page']) as $k => $v) <input type="hidden" name="{{ $k }}" value="{{ $v }}"> @endforeach
-                    <input type="text" name="search" value="{{ request('search') }}" placeholder="{{ $type === 'clan' ? 'Cari nama clan...' : 'Cari TH16, Max Hero...' }}" 
+                    <input type="text" name="search" value="{{ \App\Support\SearchTerm::clean(request('search')) }}" placeholder="{{ $type === 'clan' ? 'Cari nama clan...' : 'Cari TH16, Max Hero...' }}" 
                            class="w-full bg-midnight/50 border border-white/5 rounded-xl pl-12 pr-4 py-3 text-sm text-white placeholder-slate-500 focus:border-electric focus:ring-1 focus:ring-electric outline-none transition-all">
                 </form>
             </div>
