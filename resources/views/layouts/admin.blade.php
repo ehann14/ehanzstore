@@ -124,6 +124,13 @@
             $bookingBadge = 0;
         }
 
+        // Jumlah pesanan joki yang perlu ditindaklanjuti: menunggu pembayaran + sudah dibayar belum dikerjakan (lencana di menu Joki Akun)
+        try {
+            $jokiBadge = \App\Models\JokiOrder::whereIn('status', [\App\Models\JokiOrder::PENDING, \App\Models\JokiOrder::PAID])->count();
+        } catch (\Throwable $e) {
+            $jokiBadge = 0;
+        }
+
         $sections = [
             'Menu' => [
                 ['href' => route($isSuper ? 'super-admin.dashboard' : 'admin.dashboard'), 'label' => 'Dashboard', 'active' => request()->routeIs('super-admin.dashboard'),
@@ -134,6 +141,8 @@
                  'icon' => 'M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z'],
                 ['href' => route('admin.bookings.index'), 'label' => 'Booking DP', 'active' => request()->routeIs('admin.bookings.*'), 'badge' => $bookingBadge,
                  'icon' => 'M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z'],
+                ['href' => route('admin.joki.index'), 'label' => 'Joki Akun', 'active' => request()->routeIs('admin.joki.*'), 'badge' => $jokiBadge,
+                 'icon' => 'M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4'],
                 ['href' => route('admin.stale.index'), 'label' => 'Stok Lama', 'active' => request()->routeIs('admin.stale.*'), 'badge' => $staleBadge,
                  'icon' => 'M5 3h14M5 21h14M7 3v3a5 5 0 002 4l3 2-3 2a5 5 0 00-2 4v3m10-18v3a5 5 0 01-2 4l-3 2 3 2a5 5 0 012 4v3'],
                 ['href' => route('admin.seller-links.index'), 'label' => 'Link Titip Penjual', 'active' => request()->routeIs('admin.seller-links.*'), 'badge' => $sellerBadge,
@@ -167,6 +176,8 @@
                  'icon' => 'M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z'],
                 ['href' => route('super-admin.activity-logs'), 'label' => 'Riwayat Aktivitas', 'active' => request()->routeIs('super-admin.activity-logs'),
                  'icon' => 'M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z'],
+                ['href' => route('super-admin.joki-prices'), 'label' => 'Harga Joki', 'active' => request()->routeIs('super-admin.joki-prices*'),
+                 'icon' => 'M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z'],
                 ['href' => route('super-admin.payment'), 'label' => 'Pembayaran (QRIS)', 'active' => request()->routeIs('super-admin.payment*'),
                  'icon' => 'M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z'],
                 ['href' => route('super-admin.maintenance'), 'label' => 'Maintenance', 'active' => request()->routeIs('super-admin.maintenance*'),

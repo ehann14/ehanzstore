@@ -326,6 +326,24 @@
         </section>
     @endif
 
+    {{-- ===================== JOKI AKUN ===================== --}}
+    <section class="max-w-7xl mx-auto px-4 pb-10 sm:pb-12">
+        <a href="{{ route('joki') }}" class="group relative block overflow-hidden rounded-2xl sm:rounded-3xl border border-electric/30 bg-gradient-to-r from-[#0b1d4d] via-royal/60 to-[#0b1d4d] px-6 sm:px-12 py-8 sm:py-10 hover:border-electric/60 transition">
+            <div class="absolute -left-10 -bottom-16 w-64 h-64 rounded-full bg-electric/20 blur-3xl"></div>
+            <div class="relative z-10 flex flex-col md:flex-row md:items-center md:justify-between gap-5">
+                <div>
+                    <p class="text-xs font-bold uppercase tracking-widest text-blue-300">Jasa Joki Akun</p>
+                    <h3 class="font-display text-2xl sm:text-3xl font-extrabold text-white mt-1">Joki Wall, Event &amp; Rawat Akun COC</h3>
+                    <p class="text-blue-100/80 text-sm mt-1.5">Proses {{ config('joki.eta_text', '1-3 hari') }}, bayar via QRIS, progres bisa dipantau lewat link pesananmu.</p>
+                </div>
+                <span class="shrink-0 inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-white text-royal font-bold text-sm shadow-lg group-hover:bg-blue-50 transition">
+                    Lihat Harga &amp; Pesan
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+                </span>
+            </div>
+        </a>
+    </section>
+
     {{-- ===================== CTA ===================== --}}
     <section class="max-w-7xl mx-auto px-4 pb-16 sm:pb-20">
         <div class="relative overflow-hidden rounded-2xl sm:rounded-3xl bg-gradient-to-r from-royal to-[#123B8A] px-6 sm:px-12 py-8 sm:py-10 flex flex-col md:flex-row md:items-center md:justify-between gap-6 border border-white/10">

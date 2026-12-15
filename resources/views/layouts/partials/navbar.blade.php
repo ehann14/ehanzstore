@@ -2,6 +2,7 @@
     $links = [
         ['route' => 'home',       'label' => 'Beranda'],
         ['route' => 'catalog',    'label' => 'Katalog'],
+        ['route' => 'joki',       'label' => 'Joki'],
         ['route' => 'how.to.buy', 'label' => 'Cara Beli'],
         ['route' => 'warranty',   'label' => 'Garansi'],
         ['route' => 'warranty.check', 'label' => 'Cek Garansi'],
@@ -43,7 +44,7 @@
             <div class="hidden md:flex items-center gap-1">
                 @foreach($links as $link)
                     <a href="{{ route($link['route']) }}"
-                       class="px-3 lg:px-4 py-2 rounded-full text-sm font-semibold transition {{ request()->routeIs($link['route']) ? 'text-white bg-white/10' : 'text-slate-400 hover:text-white hover:bg-white/5' }}">
+                       class="px-2.5 lg:px-4 py-2 rounded-full text-sm font-semibold transition {{ request()->routeIs($link['route']) ? 'text-white bg-white/10' : 'text-slate-400 hover:text-white hover:bg-white/5' }}">
                         {{ $link['label'] }}
                     </a>
                 @endforeach

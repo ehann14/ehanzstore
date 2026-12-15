@@ -28,6 +28,7 @@ class SpamGuard
     protected const DEFAULT_LIMITS = [
         'booking' => [[3, 3600], [8, 86400]],
         'review'  => [[3, 3600], [6, 86400]],
+        'joki'    => [[4, 3600], [10, 86400]],
     ];
 
     /** Kolom jebakan terisi = hampir pasti bot. */

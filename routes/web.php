@@ -8,17 +8,20 @@ use App\Http\Controllers\ReviewController;
 use App\Http\Controllers\WarrantyCheckController;
 use App\Http\Controllers\InvoiceController;
 use App\Http\Controllers\BookingController;
+use App\Http\Controllers\JokiController;
 use App\Http\Controllers\SellerSubmissionController;
 use App\Http\Controllers\Admin\SellerLinkController;
 use App\Http\Controllers\Admin\NotificationController;
 use App\Http\Controllers\Admin\DeviceController;
 use App\Http\Controllers\Admin\PasswordController;
 use App\Http\Controllers\Admin\BookingController as AdminBookingController;
+use App\Http\Controllers\Admin\JokiOrderController as AdminJokiOrderController;
 use App\Http\Controllers\SuperAdmin\ActivityLogController;
 use App\Http\Controllers\SuperAdmin\CustomerController;
 use App\Http\Controllers\SuperAdmin\MaintenanceController;
 use App\Http\Controllers\SuperAdmin\BandwidthController;
 use App\Http\Controllers\SuperAdmin\PaymentController;
+use App\Http\Controllers\SuperAdmin\JokiPriceController;
 use App\Http\Controllers\SuperAdmin\ReviewModerationController;
 use App\Http\Controllers\SuperAdmin\ReportController;
 use App\Http\Controllers\Admin\AccountController;
@@ -67,6 +70,19 @@ Route::get('/booking/{token}', [BookingController::class, 'show'])
 Route::get('/booking/{token}/status', [BookingController::class, 'status'])
     ->middleware('throttle:60,1')
     ->name('booking.status');
+
+// Joki akun Clash of Clans: daftar harga + form pesan (wall / event / rawat akun) dan halaman pesanan pembeli
+Route::get('/joki', [JokiController::class, 'index'])->name('joki');
+Route::post('/joki', [JokiController::class, 'store'])
+    ->middleware('throttle:6,1')
+    ->name('joki.store');
+Route::get('/joki/pesanan/{token}', [JokiController::class, 'show'])
+    ->middleware('throttle:30,1')
+    ->name('joki.show');
+// Cek status ringan (dipakai halaman pesanan saat pembeli kembali dari aplikasi bank/e-wallet)
+Route::get('/joki/pesanan/{token}/status', [JokiController::class, 'status'])
+    ->middleware('throttle:60,1')
+    ->name('joki.status');
 
 // Token CSRF segar untuk form yang dibiarkan terbuka lama (dipanggil otomatis oleh JS).
 // Sekaligus memperpanjang masa aktif sesi.
@@ -227,6 +243,15 @@ Route::middleware(['auth', 'role:admin', 'two-factor'])
         Route::post('bookings/{booking}/cancel', [AdminBookingController::class, 'cancel'])->name('bookings.cancel');
         Route::post('bookings/{booking}/resolve', [AdminBookingController::class, 'resolve'])->name('bookings.resolve');
 
+        // Pesanan joki akun (wall / event / rawat akun): konfirmasi bayar, kerjakan, progres, selesai, batal
+        Route::get('joki', [AdminJokiOrderController::class, 'index'])->name('joki.index');
+        Route::post('joki/{order}/confirm', [AdminJokiOrderController::class, 'confirm'])->name('joki.confirm');
+        Route::post('joki/{order}/start', [AdminJokiOrderController::class, 'start'])->name('joki.start');
+        Route::post('joki/{order}/progress', [AdminJokiOrderController::class, 'progress'])->name('joki.progress');
+        Route::post('joki/{order}/total', [AdminJokiOrderController::class, 'total'])->name('joki.total');
+        Route::post('joki/{order}/complete', [AdminJokiOrderController::class, 'complete'])->name('joki.complete');
+        Route::post('joki/{order}/cancel', [AdminJokiOrderController::class, 'cancel'])->name('joki.cancel');
+
         // Lonceng notifikasi admin (ulasan baru & booking baru)
         Route::get('notifications', [NotificationController::class, 'feed'])->name('notifications.feed');
         Route::get('notifications/push/pending', [NotificationController::class, 'pending'])->name('notifications.push.pending');
@@ -347,6 +372,11 @@ Route::middleware(['auth', 'role:super_admin', 'two-factor'])
         // Pembayaran (QRIS di halaman booking pembeli)
         Route::get('/payment', [PaymentController::class, 'edit'])->name('payment');
         Route::post('/payment', [PaymentController::class, 'update'])->name('payment.update');
+
+        // Harga joki (wall per level, event, rawat akun) + buka/tutup layanan
+        Route::get('/joki-prices', [JokiPriceController::class, 'edit'])->name('joki-prices');
+        Route::post('/joki-prices', [JokiPriceController::class, 'update'])->name('joki-prices.update');
+        Route::post('/joki-prices/wall', [JokiPriceController::class, 'storeWall'])->name('joki-prices.wall.store');
 
         // Mode maintenance
         Route::get('/maintenance', [MaintenanceController::class, 'edit'])->name('maintenance');

@@ -30,6 +30,7 @@
             <ul class="space-y-3 text-sm">
                 <li><a href="{{ route('home') }}" class="text-slate-400 hover:text-white transition">Beranda</a></li>
                 <li><a href="{{ route('catalog') }}" class="text-slate-400 hover:text-white transition">Katalog Akun</a></li>
+                <li><a href="{{ route('joki') }}" class="text-slate-400 hover:text-white transition">Joki Akun (Wall, Event, Rawat)</a></li>
                 <li><a href="{{ route('how.to.buy') }}" class="text-slate-400 hover:text-white transition">Cara Membeli</a></li>
                 <li><a href="{{ route('warranty') }}" class="text-slate-400 hover:text-white transition">Ketentuan Garansi</a></li>
                 <li><a href="{{ route('booking.terms') }}" class="text-slate-400 hover:text-white transition">Syarat &amp; Ketentuan Booking DP</a></li>
@@ -75,4 +76,4 @@
     <div class="max-w-7xl mx-auto px-4 mt-12 pt-6 border-t border-white/5 text-center text-xs text-slate-500">
         &copy; {{ date('Y') }} EHANZSTORE.ID. Seluruh hak cipta dilindungi.
     </div>
-</footer>
+</footer>   

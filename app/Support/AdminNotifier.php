@@ -4,10 +4,12 @@ namespace App\Support;
 
 use App\Models\Booking;
 use App\Models\CocAccount;
+use App\Models\JokiOrder;
 use App\Models\Review;
 use App\Models\User;
 use App\Notifications\EmailChangeableNotification;
 use App\Notifications\NewBookingNotification;
+use App\Notifications\NewJokiOrderNotification;
 use App\Notifications\NewReviewNotification;
 use App\Notifications\ScreenshotReminderNotification;
 use Illuminate\Support\Collection;
@@ -57,6 +59,25 @@ class AdminNotifier
             }
 
             // Munculkan juga di HP admin (notifikasi push), walau panel tidak sedang dibuka
+            WebPush::notifyUsers($recipients->pluck('id')->all());
+        } catch (Throwable $e) {
+            report($e);
+        }
+    }
+
+    /** Pesanan joki baru (wall / event / rawat akun): diteruskan ke semua admin aktif karena pesanan joki tidak dimiliki satu admin. */
+    public static function newJokiOrder(JokiOrder $order): void
+    {
+        try {
+            $recipients = User::query()
+                ->where('is_active', true)
+                ->whereIn('role', ['admin', 'super_admin'])
+                ->get();
+
+            foreach ($recipients as $user) {
+                $user->notify(new NewJokiOrderNotification($order, route('admin.joki.index', [], false)));
+            }
+
             WebPush::notifyUsers($recipients->pluck('id')->all());
         } catch (Throwable $e) {
             report($e);

@@ -53,6 +53,15 @@ class ActivityLog extends Model
         'extend_booking'     => ['label' => 'Perpanjang booking',    'tone' => 'blue'],
         'cancel_booking'     => ['label' => 'Batalkan booking',      'tone' => 'red'],
         'resolve_booking_dp' => ['label' => 'Putuskan DP booking',   'tone' => 'amber'],
+        // Joki akun
+        'confirm_joki_payment' => ['label' => 'Konfirmasi bayar joki',   'tone' => 'green'],
+        'start_joki'           => ['label' => 'Mulai kerjakan joki',     'tone' => 'blue'],
+        'update_joki_progress' => ['label' => 'Update progres joki',     'tone' => 'blue'],
+        'set_joki_total'       => ['label' => 'Ubah total harga joki',   'tone' => 'amber'],
+        'complete_joki'        => ['label' => 'Joki selesai',            'tone' => 'green'],
+        'cancel_joki'          => ['label' => 'Batalkan pesanan joki',   'tone' => 'red'],
+        'update_joki_prices'   => ['label' => 'Ubah harga joki',         'tone' => 'amber'],
+        'create_joki_level'    => ['label' => 'Tambah level wall joki',  'tone' => 'green'],
         // Maintenance & pembersihan log
         'toggle_maintenance'   => ['label' => 'Mode maintenance',        'tone' => 'amber'],
         'delete_activity_logs' => ['label' => 'Hapus catatan aktivitas', 'tone' => 'red'],
