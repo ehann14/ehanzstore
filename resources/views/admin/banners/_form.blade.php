@@ -57,6 +57,27 @@
         </div>
     </div>
 
+    {{-- Tempat tampil: beranda, halaman Joki, atau keduanya --}}
+    @php
+        $placement = old('placement', $b->placement ?? 'both');
+        $placementHints = ['home' => 'Slider di halaman utama', 'joki' => 'Slider di halaman /joki', 'both' => 'Di kedua halaman'];
+    @endphp
+    <div>
+        <label class="block text-xs font-semibold text-slate-400 mb-2">Tampil di <span class="text-red-400">*</span></label>
+        <div class="grid sm:grid-cols-3 gap-3">
+            @foreach(\App\Models\Banner::PLACEMENTS as $val => $label)
+                <label class="cursor-pointer">
+                    <input type="radio" name="placement" value="{{ $val }}" class="peer sr-only" {{ $placement === $val ? 'checked' : '' }}>
+                    <div class="rounded-xl border border-white/10 bg-white/[0.03] hover:bg-white/[0.06] px-4 py-3 text-slate-300 transition peer-checked:border-electric peer-checked:bg-electric/10 peer-checked:text-white peer-focus-visible:ring-2 peer-focus-visible:ring-electric">
+                        <p class="text-sm font-semibold">{{ $label }}</p>
+                        <p class="text-[11px] text-slate-500 mt-0.5">{{ $placementHints[$val] }}</p>
+                    </div>
+                </label>
+            @endforeach
+        </div>
+        @error('placement') <p class="text-red-400 text-xs mt-1">{{ $message }}</p> @enderror
+    </div>
+
     {{-- Jadwal tayang: banner muncul dan hilang sendiri sesuai tanggal (WIB), mirip masa berlaku Hot Deal --}}
     @php
         $startVal = old('starts_at', $b ? $b->scheduleInputValue('starts_at') : '');
@@ -66,7 +87,7 @@
         <div>
             <p class="text-sm font-semibold text-white">Jadwal Tayang <span class="text-slate-600 font-normal text-xs">(opsional)</span></p>
             <p class="text-[11px] text-slate-500 mt-1 leading-relaxed">
-                Kosongkan keduanya agar banner tampil terus selama "Tampilkan di beranda" dicentang.
+                Kosongkan keduanya agar banner tampil terus selama "Tampilkan banner ini" dicentang.
                 Waktu dalam WIB. Di luar jadwal, banner otomatis tidak tampil tanpa perlu dihapus.
             </p>
         </div>
@@ -116,7 +137,7 @@
                 <input type="hidden" name="is_active" value="0">
                 <input type="checkbox" name="is_active" value="1" {{ old('is_active', $b->is_active ?? true) ? 'checked' : '' }}
                        class="w-5 h-5 rounded bg-brand-950 border-white/20 text-electric focus:ring-electric">
-                <span class="text-sm text-slate-300">Tampilkan di beranda</span>
+                <span class="text-sm text-slate-300">Tampilkan banner ini</span>
             </label>
         </div>
     </div>

@@ -10,7 +10,7 @@
         </a>
         <div>
             <h1 class="text-2xl font-bold text-white">Posting Banner</h1>
-            <p class="text-sm text-slate-400">Banner akan muncul di slider beranda.</p>
+            <p class="text-sm text-slate-400">Pilih banner tampil di beranda, halaman Joki, atau keduanya.</p>
         </div>
     </div>
 

@@ -18,9 +18,12 @@ class BannerController extends Controller
 
     public function index()
     {
-        $banners = Banner::orderBy('sort_order')->orderByDesc('id')->get();
+        $filter  = in_array(request('tampil'), ['home', 'joki'], true) ? request('tampil') : null;
+        $banners = Banner::orderBy('sort_order')->orderByDesc('id')
+            ->when($filter && Banner::hasPlacement(), fn ($q) => $filter === 'home' ? $q->forHome() : $q->forJoki())
+            ->get();
 
-        return view('admin.banners.index', compact('banners'));
+        return view('admin.banners.index', compact('banners', 'filter'));
     }
 
     public function create()
@@ -32,6 +35,10 @@ class BannerController extends Controller
     {
         $data = $this->validated($request, true);
         $this->applySchedule($data);
+
+        if (! Banner::hasPlacement()) {
+            unset($data['placement']);
+        }
 
         try {
             $data['image_path'] = ImageOptimizer::storeBanner($request->file('image'));
@@ -62,6 +69,10 @@ class BannerController extends Controller
     {
         $data = $this->validated($request, false, $banner);
         $this->applySchedule($data);
+
+        if (! Banner::hasPlacement()) {
+            unset($data['placement']);
+        }
 
         if ($request->hasFile('image')) {
             $oldImage = $banner->image_path;
@@ -132,6 +143,7 @@ class BannerController extends Controller
                 },
             ],
             'sort_order' => 'nullable|integer|min:0|max:9999',
+            'placement'  => 'required|in:home,joki,both',
             // Jadwal tayang (WIB). Kosong = tanpa batas.
             'starts_at'  => ['nullable', 'date'],
             'ends_at'    => [
@@ -162,6 +174,8 @@ class BannerController extends Controller
                 },
             ],
         ], [
+            'placement.required' => 'Pilih banner tampil di mana.',
+            'placement.in'       => 'Pilihan tempat tampil tidak valid.',
             'starts_at.date' => 'Format tanggal mulai tidak valid.',
             'ends_at.date'   => 'Format tanggal berakhir tidak valid.',
         ]);

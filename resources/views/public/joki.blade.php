@@ -33,10 +33,72 @@
     $fieldClass = 'w-full bg-white/5 border border-white/10 rounded-2xl px-4 py-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-electric';
 @endphp
 
-<div class="pt-24 sm:pt-32 pb-20">
+<div class="{{ $banners->isNotEmpty() ? 'pt-20 sm:pt-28' : 'pt-24 sm:pt-32' }} pb-20">
 
     {{-- ===================== HERO ===================== --}}
-    <section class="max-w-6xl mx-auto px-4">
+    <section class="{{ $banners->isNotEmpty() ? 'max-w-7xl' : 'max-w-6xl' }} mx-auto px-4">
+        @if($banners->isNotEmpty())
+            {{-- Banner sama dengan beranda (diatur admin di menu Banner). Lebih dari satu = slider otomatis. --}}
+            <h1 class="sr-only">Joki Akun Clash of Clans: Wall, Event, dan Rawat Akun</h1>
+
+            <div x-data="bannerSlider({{ $banners->count() }})"
+                 @mouseenter="pause()" @mouseleave="play()"
+                 @touchstart.passive="touchStart($event)" @touchend.passive="touchEnd($event)"
+                 class="relative overflow-hidden rounded-2xl sm:rounded-3xl border border-white/10 bg-slate-900 shadow-2xl shadow-black/40 w-full aspect-[2/1] md:aspect-[8/3] group cursor-grab active:cursor-grabbing">
+
+                {{-- Ukuran & perilaku sama persis dengan slider banner di beranda --}}
+                <div class="flex h-full w-full transition-transform duration-500 ease-out will-change-transform"
+                     :style="'transform: translateX(-' + (current * 100) + '%)'">
+
+                    @foreach($banners as $i => $banner)
+                        @php
+                            $tag   = $banner->link_url ? 'a' : 'div';
+                            $attrs = $banner->link_url ? 'href="' . e($banner->link_url) . '" target="_blank" rel="noopener"' : '';
+                        @endphp
+
+                        <{{ $tag }} {!! $attrs !!} class="shrink-0 w-full h-full relative block overflow-hidden {{ $banner->link_url ? 'cursor-pointer' : '' }}">
+                            {{-- Latar blur: mengisi ruang kosong di HP supaya banner tampil utuh, tidak terpotong --}}
+                            <img src="{{ $banner->image_url }}" alt="" aria-hidden="true"
+                                 loading="{{ $i === 0 ? 'eager' : 'lazy' }}" draggable="false"
+                                 class="md:hidden absolute inset-0 w-full h-full object-cover scale-125 blur-2xl opacity-60 select-none pointer-events-none">
+                            <img src="{{ $banner->image_url }}"
+                                 alt="{{ $banner->title }}"
+                                 loading="{{ $i === 0 ? 'eager' : 'lazy' }}"
+                                 draggable="false"
+                                 class="relative z-[1] w-full h-full object-contain md:object-cover object-center select-none pointer-events-none">
+                        </{{ $tag }}>
+                    @endforeach
+                </div>
+
+                @if($banners->count() > 1)
+                    <button @click.stop="prev()" aria-label="Sebelumnya"
+                            class="hidden md:flex absolute left-4 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/40 hover:bg-electric backdrop-blur text-white items-center justify-center transition z-20 border border-white/10 opacity-0 group-hover:opacity-100">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+                    </button>
+                    <button @click.stop="next()" aria-label="Berikutnya"
+                            class="hidden md:flex absolute right-4 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/40 hover:bg-electric backdrop-blur text-white items-center justify-center transition z-20 border border-white/10 opacity-0 group-hover:opacity-100">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+                    </button>
+
+                    <div class="absolute bottom-2 sm:bottom-4 left-1/2 -translate-x-1/2 flex gap-2 z-20">
+                        @foreach($banners as $i => $banner)
+                            <button @click.stop="go({{ $i }})" aria-label="Banner {{ $i + 1 }}"
+                                    :class="current === {{ $i }} ? 'w-8 bg-electric' : 'w-2 bg-white/30 hover:bg-white/60'"
+                                    class="h-2 rounded-full transition-all duration-300 shadow-sm"></button>
+                        @endforeach
+                    </div>
+                @endif
+            </div>
+
+            <div class="flex flex-wrap items-center justify-center gap-3 mt-5">
+                <span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/10 border border-white/15 text-xs font-bold text-blue-200">
+                    <span class="w-2 h-2 rounded-full {{ $anyOpen ? 'bg-emerald-400 animate-pulse' : 'bg-slate-400' }}"></span>
+                    {{ $anyOpen ? 'OPEN JOKI' : 'JOKI SEDANG TUTUP' }}
+                </span>
+                <a href="#pesan" class="px-6 py-3 rounded-full bg-electric hover:bg-blue-500 text-white font-bold text-sm transition shadow-lg shadow-electric/30">Pesan Sekarang</a>
+                <a href="{{ $waAsk }}" target="_blank" rel="noopener" class="px-6 py-3 rounded-full border border-white/20 text-white font-semibold text-sm hover:bg-white/10 transition">Tanya Admin</a>
+            </div>
+        @else
         <div class="relative overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-br from-royal/70 via-[#0b1d4d] to-midnight px-6 sm:px-12 py-10 sm:py-14">
             <div class="absolute -right-20 -top-20 w-72 h-72 rounded-full bg-electric/20 blur-3xl"></div>
             <div class="absolute -left-24 -bottom-24 w-72 h-72 rounded-full bg-royal/40 blur-3xl"></div>
@@ -59,6 +121,7 @@
                 </div>
             </div>
         </div>
+        @endif
 
         <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mt-4">
             @foreach($perks as $p)
@@ -346,6 +409,42 @@
 </div>
 
 <script>
+    // Slider banner: sama dengan yang dipakai di beranda
+    function bannerSlider(total) {
+        return {
+            current: 0,
+            total: total,
+            timer: null,
+            startX: 0,
+            isDragging: false,
+
+            init() { this.play(); },
+            go(i) { this.current = (i + this.total) % this.total; },
+            next() { this.go(this.current + 1); },
+            prev() { this.go(this.current - 1); },
+
+            play() {
+                this.pause();
+                if (this.total > 1) this.timer = setInterval(() => this.next(), 5000);
+            },
+            pause() { if (this.timer) { clearInterval(this.timer); this.timer = null; } },
+
+            touchStart(e) {
+                this.startX = e.changedTouches[0].clientX;
+                this.isDragging = true;
+                this.pause();
+            },
+
+            touchEnd(e) {
+                if (!this.isDragging) return;
+                const dx = e.changedTouches[0].clientX - this.startX;
+                if (Math.abs(dx) > 50) { dx < 0 ? this.next() : this.prev(); }
+                this.isDragging = false;
+                this.play();
+            },
+        };
+    }
+
     function jokiForm(init) {
         var names = {
             wall: @js($services['wall']['name']),

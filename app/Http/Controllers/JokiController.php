@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Banner;
 use App\Models\JokiOrder;
 use App\Models\JokiPrice;
 use App\Models\Sale;
@@ -29,6 +30,14 @@ class JokiController extends Controller
             $open[$service] = JokiPrice::isOpen($service);
         }
 
+        // Banner yang diatur di menu Admin > Banner dengan pilihan "Tampil di" Joki atau Beranda & Joki (lengkap dengan jadwal tayangnya).
+        try {
+            $banners = Banner::active()->forJoki()->get();
+        } catch (\Throwable $e) {
+            report($e);
+            $banners = collect();
+        }
+
         $limits = [
             'wall'  => (int) config('joki.max_wall_per_level', 2000),
             'event' => (int) config('joki.max_event_qty', 10),
@@ -36,7 +45,7 @@ class JokiController extends Controller
             'priorities' => (int) config('joki.max_rawat_priorities', 3),
         ];
 
-        return view('public.joki', compact('services', 'wall', 'event', 'rawat', 'open', 'limits'));
+        return view('public.joki', compact('services', 'wall', 'event', 'rawat', 'open', 'limits', 'banners'));
     }
 
     /** Pembeli membuat pesanan joki. Harga dihitung ulang dari tabel joki_prices. */

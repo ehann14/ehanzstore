@@ -34,6 +34,7 @@
         </div>
         <div class="flex flex-wrap gap-2 shrink-0">
             <a href="{{ route('joki') }}" target="_blank" rel="noopener" class="px-4 py-2 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 text-slate-200 text-xs font-semibold transition">Lihat halaman joki</a>
+            <a href="{{ route('admin.banners.index') }}" class="px-4 py-2 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 text-slate-200 text-xs font-semibold transition">Atur banner</a>
             @if($isSuper)
                 <a href="{{ route('super-admin.joki-prices') }}" class="px-4 py-2 rounded-full bg-electric hover:bg-blue-500 text-white text-xs font-bold transition">Atur harga joki</a>
             @endif

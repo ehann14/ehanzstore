@@ -26,7 +26,7 @@ class PublicController extends Controller
     /** Semua data beranda (tanpa render view). Dibungkus cache pendek oleh home(). */
     private function homeData(): array
     {
-        $banners = Banner::active()->get();
+        $banners = Banner::active()->forHome()->get();
 
         // Akun pemain dan clan dipisah, masing-masing: tersedia dulu, lalu yang
         // baru terjual (masih dalam masa garansi pembeli) di bagian tersendiri.

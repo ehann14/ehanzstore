@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\Schema;
 
 class Banner extends Model
 {
@@ -14,10 +15,20 @@ class Banner extends Model
         'link_url',
         'is_active',
         'sort_order',
+        'placement',
         'starts_at',
         'ends_at',
         'created_by',
     ];
+
+    /** Tempat banner tampil: beranda, halaman /joki, atau keduanya. */
+    public const PLACEMENTS = [
+        'home' => 'Beranda',
+        'joki' => 'Halaman Joki',
+        'both' => 'Beranda & Joki',
+    ];
+
+    protected static ?bool $placementColumn = null;
 
     protected $casts = [
         'is_active' => 'boolean',
@@ -41,6 +52,37 @@ class Banner extends Model
                      })
                      ->orderBy('sort_order')
                      ->orderByDesc('id');
+    }
+
+    /** Kolom placement baru ada setelah migrasi dijalankan; sebelum itu semua banner tampil seperti biasa. */
+    public static function hasPlacement(): bool
+    {
+        if (static::$placementColumn === null) {
+            try {
+                static::$placementColumn = Schema::hasColumn('banners', 'placement');
+            } catch (\Throwable $e) {
+                static::$placementColumn = false;
+            }
+        }
+
+        return static::$placementColumn;
+    }
+
+    /** Banner untuk slider beranda (home + both). */
+    public function scopeForHome($query)
+    {
+        return static::hasPlacement() ? $query->whereIn('placement', ['home', 'both']) : $query;
+    }
+
+    /** Banner untuk halaman /joki (joki + both). */
+    public function scopeForJoki($query)
+    {
+        return static::hasPlacement() ? $query->whereIn('placement', ['joki', 'both']) : $query;
+    }
+
+    public function placementLabel(): string
+    {
+        return self::PLACEMENTS[$this->placement ?? 'home'] ?? self::PLACEMENTS['home'];
     }
 
     /**

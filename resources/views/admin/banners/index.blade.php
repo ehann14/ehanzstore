@@ -6,8 +6,8 @@
 <div class="max-w-6xl mx-auto pb-20">
     <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-8">
         <div>
-            <h1 class="text-2xl font-bold text-white">Banner Beranda</h1>
-            <p class="text-sm text-slate-400 mt-1">Banner tampil sebagai slider otomatis di bagian atas beranda. Atur jadwal tayang agar banner promo muncul dan hilang sendiri sesuai tanggal.</p>
+            <h1 class="text-2xl font-bold text-white">Banner Beranda &amp; Joki</h1>
+            <p class="text-sm text-slate-400 mt-1">Banner tampil sebagai slider otomatis di beranda dan/atau halaman Joki (/joki). Pilih "Tampil di" untuk tiap banner, jadi cukup diatur di satu tempat. Atur jadwal tayang agar banner promo muncul dan hilang sendiri sesuai tanggal.</p>
         </div>
         <a href="{{ route('admin.banners.create') }}"
            class="inline-flex items-center justify-center gap-2 bg-electric hover:bg-blue-500 text-white px-5 py-2.5 rounded-xl text-sm font-semibold transition">
@@ -15,6 +15,15 @@
             Posting Banner
         </a>
     </div>
+
+    @if(\App\Models\Banner::hasPlacement())
+        <div class="flex gap-2 mb-6 overflow-x-auto">
+            @foreach([null => 'Semua', 'home' => 'Beranda', 'joki' => 'Halaman Joki'] as $key => $label)
+                <a href="{{ route('admin.banners.index', $key ? ['tampil' => $key] : []) }}"
+                   class="shrink-0 px-4 py-2 rounded-full text-xs font-bold transition {{ ($filter ?? '') === (string) $key ? 'bg-electric text-white' : 'bg-white/5 text-slate-400 border border-white/5 hover:bg-white/10 hover:text-white' }}">{{ $label }}</a>
+            @endforeach
+        </div>
+    @endif
 
     @if($banners->isEmpty())
         <div class="glass-panel rounded-3xl p-16 text-center">
@@ -52,6 +61,9 @@
                         <span class="absolute top-3 left-3 px-2.5 py-1 rounded-md text-[11px] font-semibold {{ $stateBadge[1] }}">
                             {{ $stateBadge[0] }}
                         </span>
+                        @if(\App\Models\Banner::hasPlacement())
+                            <span class="absolute bottom-3 left-3 px-2.5 py-1 rounded-md bg-black/65 backdrop-blur text-[11px] font-semibold text-white">{{ $banner->placementLabel() }}</span>
+                        @endif
                     </div>
 
                     <div class="p-4">
