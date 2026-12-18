@@ -11,7 +11,7 @@ use Throwable;
  *
  * - Banner: diperkecil (maks 1600 px) lalu disimpan WebP (JPEG bila GD tanpa WebP).
  *   Banner PNG 2 MB biasanya turun jadi ~100-250 KB.
- * - Foto akun: diperkecil (maks 1600 px) dan dikompres ulang JPEG (watermark tetap ikut).
+ * - Foto akun: diperkecil (maks 1600 px) dan dikompres ulang WebP (JPEG bila GD tanpa WebP); watermark tetap ikut.
  *
  * Dipakai di dua tempat:
  *   1. Saat upload baru (storeBanner)  -> file baru langsung kecil.
@@ -148,7 +148,7 @@ class ImageOptimizer
                     $t['file'],
                     $banner ? self::BANNER_MAX_SIDE : self::PHOTO_MAX_SIDE,
                     $banner ? self::BANNER_QUALITY : self::PHOTO_QUALITY,
-                    $banner
+                    true // banner dan foto akun sama-sama WebP
                 );
 
                 $result['processed']++;

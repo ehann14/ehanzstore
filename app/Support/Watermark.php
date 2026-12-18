@@ -25,14 +25,19 @@ class Watermark
     private const CENTER_RATIO = 0.42;
 
     // Hemat bandwidth: 78 nyaris tak terlihat bedanya dari 86 tapi file ~30% lebih kecil.
+    // Dipakai hanya bila server tidak mendukung WebP (cadangan JPEG).
     private const JPEG_QUALITY = 78;
+
+    // Kualitas WebP: 80 setara JPEG ~85 tapi file lebih kecil.
+    private const WEBP_QUALITY = 80;
 
     /** Sisi terpanjang maksimal (px). Foto HP 4000 px tidak perlu dikirim utuh ke pembeli. */
     private const MAX_SIDE = 1600;
 
     /**
      * Simpan foto ke disk "uploads" (public_html/uploads/...) dengan watermark.
-     * Mengembalikan path relatif (contoh: accounts/abc123.jpg) yang disimpan di database.
+     * Semua foto (JPG/PNG/WebP) otomatis dikonversi ke WebP.
+     * Mengembalikan path relatif (contoh: accounts/abc123.webp) yang disimpan di database.
      * Melempar RuntimeException jika file gagal ditulis, supaya tidak ada baris
      * database yang menunjuk ke file yang tidak ada.
      */
@@ -45,11 +50,11 @@ class Watermark
         }
 
         try {
-            $binary = self::apply($file->getRealPath(), $logo);
+            $out = self::apply($file->getRealPath(), $logo);
 
-            if ($binary !== null) {
-                $path = $dir . '/' . Str::random(40) . '.jpg';
-                Uploads::put($path, $binary);
+            if ($out !== null) {
+                $path = $dir . '/' . Str::random(40) . '.' . $out['ext'];
+                Uploads::put($path, $out['data']);
 
                 return $path;
             }
@@ -60,8 +65,13 @@ class Watermark
         return Uploads::store($file, $dir);
     }
 
-    /** Mengembalikan isi JPEG yang sudah diberi watermark, atau null kalau gagal. */
-    public static function apply(string $sourcePath, string $logoPath): ?string
+    /**
+     * Mengembalikan gambar yang sudah diberi watermark (WebP, atau JPEG bila server
+     * tidak mendukung WebP), atau null kalau gagal.
+     *
+     * @return array{data:string,ext:string}|null
+     */
+    public static function apply(string $sourcePath, string $logoPath): ?array
     {
         $src = self::load($sourcePath);
         if (! $src) {
@@ -95,7 +105,7 @@ class Watermark
 
         $short = min($w, $h);
 
-        // Foto PNG transparan -> latar putih supaya aman disimpan sebagai JPEG
+        // Foto PNG transparan -> latar putih supaya hasil akhirnya konsisten
         $canvas = imagecreatetruecolor($w, $h);
         imagefill($canvas, 0, 0, imagecolorallocate($canvas, 255, 255, 255));
         imagecopy($canvas, $src, 0, 0, 0, 0, $w, $h);
@@ -112,13 +122,21 @@ class Watermark
 
         imagedestroy($logo);
 
+        $useWebp = function_exists('imagewebp');
+
         ob_start();
-        imageinterlace($canvas, true);
-        imagejpeg($canvas, null, self::JPEG_QUALITY);
+        if ($useWebp) {
+            imagewebp($canvas, null, self::WEBP_QUALITY);
+        } else {
+            imageinterlace($canvas, true);
+            imagejpeg($canvas, null, self::JPEG_QUALITY);
+        }
         $out = ob_get_clean();
         imagedestroy($canvas);
 
-        return $out !== false && $out !== '' ? $out : null;
+        return $out !== false && $out !== ''
+            ? ['data' => $out, 'ext' => $useWebp ? 'webp' : 'jpg']
+            : null;
     }
 
     private static function load(string $path)
