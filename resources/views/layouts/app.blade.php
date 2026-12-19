@@ -70,6 +70,16 @@
         @font-face { font-family: 'Nunito Fallback'; src: local('Arial'), local('Liberation Sans'), local('Helvetica'); size-adjust: 98.44%; ascent-override: 102.71%; descent-override: 35.86%; line-gap-override: 0%; }
         html { font-family: Inter, 'Inter Fallback', sans-serif; }
         .font-display { font-family: Nunito, 'Nunito Fallback', Inter, 'Inter Fallback', sans-serif; }
+
+        /* Aksesibilitas: kontras warna minimal 4,5:1 (standar WCAG AA).
+           - Teks abu-abu redup (slate-500/600) dicerahkan sedikit; tampilannya tetap lebih redup dari slate-400.
+           - Latar tombol/lencana biru memakai biru yang lebih tua agar teks putih di atasnya terbaca jelas. */
+        .text-slate-500, .text-slate-600 { color: #8494ab; }
+        .bg-electric, .aria-pressed\:bg-electric[aria-pressed="true"] { background-color: #2563eb; }
+
+        /* Titik navigasi banner: area sentuh 24x24 px (tampilan titiknya tetap kecil). */
+        .slider-dot { display: flex; align-items: center; justify-content: center; height: 24px; min-width: 24px; padding: 0 8px; }
+        .slider-dot:hover span:not(.bg-electric) { background-color: rgba(255, 255, 255, .6); }
     </style>
 </head>
 <body class="antialiased min-h-screen flex flex-col pb-[calc(3.75rem+env(safe-area-inset-bottom,0px))] md:pb-0 selection:bg-electric selection:text-white">

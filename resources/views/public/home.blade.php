@@ -16,6 +16,8 @@
         <div class="max-w-7xl mx-auto">
 
             @if($banners->count())
+                {{-- Judul halaman untuk pembaca layar & mesin pencari (tidak terlihat di layar) --}}
+                <h1 class="sr-only">EHANZSTORE.ID - Jual Beli Akun Clash of Clans Terpercaya</h1>
                 <div x-data="bannerSlider({{ $banners->count() }})"
                      @mouseenter="pause()" @mouseleave="play()"
                      @touchstart.passive="touchStart($event)" @touchend.passive="touchEnd($event)"
@@ -59,11 +61,14 @@
                         </button>
 
                         <!-- Indikator Dots -->
-                        <div class="absolute bottom-2 sm:bottom-4 left-1/2 -translate-x-1/2 flex gap-2 z-20">
+                        <div class="absolute bottom-0 sm:bottom-2 left-1/2 -translate-x-1/2 flex z-20">
                             @foreach($banners as $i => $banner)
-                                <button @click.stop="go({{ $i }})" aria-label="Banner {{ $i + 1 }}"
-                                        :class="current === {{ $i }} ? 'w-8 bg-electric' : 'w-2 bg-white/30 hover:bg-white/60'"
-                                        class="h-2 rounded-full transition-all duration-300 shadow-sm"></button>
+                                <button type="button" @click.stop="go({{ $i }})" aria-label="Banner {{ $i + 1 }}"
+                                        :aria-current="current === {{ $i }} ? 'true' : null"
+                                        class="slider-dot">
+                                    <span :class="current === {{ $i }} ? 'w-8 bg-electric' : 'w-2 bg-white/30'"
+                                          class="block h-2 rounded-full transition-all duration-300 shadow-sm"></span>
+                                </button>
                             @endforeach
                         </div>
                     @endif
