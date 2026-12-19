@@ -10,6 +10,7 @@ use App\Http\Middleware\EnsureTwoFactor;
 use App\Http\Middleware\ExpireHotDeals;
 use App\Http\Middleware\NoStoreForSensitivePages;
 use App\Http\Middleware\RoleMiddleware;
+use App\Http\Middleware\SecurityHeaders;
 use App\Http\Middleware\SkipSessionForBots;
 use App\Http\Middleware\VisitorTracking;
 
@@ -23,6 +24,12 @@ return Application::configure(basePath: dirname(__DIR__))
         // Hosting di belakang proxy/Cloudflare: percayai header X-Forwarded-* agar
         // Laravel tahu request-nya HTTPS (mencegah form ber-action http:// dan cookie sesi hilang).
         $middleware->trustProxies(at: '*');
+
+        // Header keamanan (CSP, X-Frame-Options, nosniff, Referrer-Policy, Permissions-Policy, HSTS)
+        // untuk semua respons, plus pengalihan http -> https bila APP_URL memakai https.
+        // Pakai append (bukan prepend) supaya jalan SETELAH trustProxies; kalau tidak, di belakang
+        // Cloudflare/proxy request HTTPS terbaca HTTP dan terjadi loop pengalihan.
+        $middleware->append(SecurityHeaders::class);
 
         // Bot/crawler/pratinjau link tidak membuat baris baru di tabel sessions (harus sebelum StartSession,
         // jadi didahulukan di grup web).
