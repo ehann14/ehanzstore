@@ -84,7 +84,8 @@
         @endif
 
         <p class="mt-4 text-[11px] text-slate-500 leading-relaxed">
-            Banner diperkecil maksimal 1600 px lalu disimpan {{ $webpOk ? 'WebP' : 'JPEG' }}; foto akun diperkecil maksimal 1600 px (watermark tetap ada).
+            Banner dan foto akun yang BELUM terjual dikonversi ke {{ $webpOk ? 'WebP' : 'JPEG' }} dan diperkecil maksimal 1600 px (watermark tetap ada).
+            Foto akun yang sudah terjual tidak diubah. Gambar yang hasil konversinya tidak lebih kecil dibiarkan seperti semula.
             Diproses 12 gambar per klik supaya hosting tidak timeout, ulangi sampai angka di tombol jadi 0.
             Upload baru otomatis sudah dikecilkan.
         </p>

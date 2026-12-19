@@ -3,6 +3,7 @@
 namespace App\Support;
 
 use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 use Throwable;
 
@@ -12,6 +13,10 @@ use Throwable;
  * - Banner: diperkecil (maks 1600 px) lalu disimpan WebP (JPEG bila GD tanpa WebP).
  *   Banner PNG 2 MB biasanya turun jadi ~100-250 KB.
  * - Foto akun: diperkecil (maks 1600 px) dan dikompres ulang WebP (JPEG bila GD tanpa WebP); watermark tetap ikut.
+ *   HANYA foto akun yang belum terjual (dan belum dihapus). Akun terjual tidak diubah sama sekali:
+ *   hanya segelintir yang masih tampil di etalase, selebihnya tidak pernah dilihat lagi, jadi
+ *   mengonversinya cuma membuang waktu proses hosting.
+ * - Gambar JPG/PNG lama (banner dan foto akun belum terjual) dikonversi ke WebP walau ukurannya sudah kecil.
  *
  * Dipakai di dua tempat:
  *   1. Saat upload baru (storeBanner)  -> file baru langsung kecil.
@@ -143,6 +148,7 @@ class ImageOptimizer
 
             try {
                 $before = (int) filesize($t['file']);
+                $isWebp = (@getimagesize($t['file'])[2] ?? null) === IMAGETYPE_WEBP;
                 $banner = $t['kind'] === 'banner';
                 $out    = self::encode(
                     $t['file'],
@@ -153,9 +159,13 @@ class ImageOptimizer
 
                 $result['processed']++;
 
-                // Hanya ganti kalau benar-benar lebih kecil (minimal 10%).
-                if ($out === null || strlen($out['data']) > $before * 0.9) {
+                // WebP -> WebP: ganti hanya kalau hemat minimal 10%.
+                // JPG/PNG -> WebP: cukup asal hasilnya lebih kecil dari file lama.
+                $maxBytes = $isWebp ? $before * 0.9 : $before - 1;
+
+                if ($out === null || strlen($out['data']) > $maxBytes) {
                     $result['skipped']++;
+                    self::markSkipped($t['file'], $before);
 
                     continue;
                 }
@@ -196,7 +206,9 @@ class ImageOptimizer
 
         foreach ($sources as [$table, $kind]) {
             try {
-                $list = DB::table($table)->select('id', 'image_path')->get();
+                $list = $kind === 'photo'
+                    ? self::unsoldPhotoRows()
+                    : DB::table($table)->select('id', 'image_path')->get();
             } catch (Throwable $e) {
                 continue;
             }
@@ -227,6 +239,19 @@ class ImageOptimizer
         return $rows;
     }
 
+    /**
+     * Foto milik akun yang BELUM terjual dan belum dihapus. Akun terjual sengaja tidak ikut diproses.
+     */
+    private static function unsoldPhotoRows()
+    {
+        return DB::table('coc_account_images as i')
+            ->join('coc_accounts as a', 'a.id', '=', 'i.coc_account_id')
+            ->where('a.sale_status', '<>', 'sold')
+            ->whereNull('a.deleted_at')
+            ->select('i.id', 'i.image_path')
+            ->get();
+    }
+
     private static function needsWork(string $file, string $kind): bool
     {
         $size = (int) @filesize($file);
@@ -236,10 +261,42 @@ class ImageOptimizer
             return false;
         }
 
+        // Sudah pernah dicoba dan hasilnya tidak lebih kecil: jangan dicoba lagi (dan jangan dihitung "tersisa").
+        if (self::wasSkipped($file, $size)) {
+            return false;
+        }
+
         $max = $kind === 'banner' ? self::BANNER_MAX_SIDE : self::PHOTO_MAX_SIDE;
 
-        // Banner non-WebP dihitung masih bisa dihemat bila cukup besar.
-        return $size > self::SKIP_BELOW_BYTES || max($info[0], $info[1]) > $max;
+        if ($size > self::SKIP_BELOW_BYTES || max($info[0], $info[1]) > $max) {
+            return true;
+        }
+
+        // Masih JPG/PNG: konversi ke WebP walau ukurannya sudah kecil.
+        return $info[2] !== IMAGETYPE_WEBP && self::supportsWebp();
+    }
+
+    private static function skipKey(string $file, int $size): string
+    {
+        return 'imgopt:skip:' . md5($file) . ':' . $size . ':' . (int) @filemtime($file);
+    }
+
+    private static function wasSkipped(string $file, int $size): bool
+    {
+        try {
+            return Cache::has(self::skipKey($file, $size));
+        } catch (Throwable $e) {
+            return false;
+        }
+    }
+
+    private static function markSkipped(string $file, int $size): void
+    {
+        try {
+            Cache::put(self::skipKey($file, $size), 1, now()->addDays(60));
+        } catch (Throwable $e) {
+            // cache bermasalah -> abaikan, gambar hanya akan dicoba lagi
+        }
     }
 
     private static function stillReferenced(string $relative): bool
