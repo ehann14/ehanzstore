@@ -69,7 +69,7 @@
                         <h2 class="font-display text-xl font-bold text-white">Kode transaksi tidak ditemukan</h2>
                         <p class="text-sm text-slate-400 mt-2 leading-relaxed">Pastikan kode sama persis dengan yang dikirim admin. Kalau masih tidak ketemu, tanyakan langsung ke admin.</p>
                         <a href="{{ $waAsk }}" target="_blank" rel="noopener"
-                           class="inline-flex items-center gap-2 mt-5 bg-green-600 hover:bg-green-500 text-white px-6 py-3 rounded-full text-sm font-bold transition">
+                           class="inline-flex items-center gap-2 mt-5 bg-green-700 hover:bg-green-600 text-white px-6 py-3 rounded-full text-sm font-bold transition">
                             Tanya Admin via WhatsApp
                         </a>
                     </div>
@@ -92,7 +92,7 @@
                             Garansi dihitung sejak serah terima selesai.
                         </p>
                         <a href="{{ $waAsk }}" target="_blank" rel="noopener"
-                           class="inline-flex items-center gap-2 mt-5 bg-green-600 hover:bg-green-500 text-white px-6 py-3 rounded-full text-sm font-bold transition">
+                           class="inline-flex items-center gap-2 mt-5 bg-green-700 hover:bg-green-600 text-white px-6 py-3 rounded-full text-sm font-bold transition">
                             Konfirmasi ke Admin
                         </a>
                     </div>
@@ -173,7 +173,7 @@
                             @if($active)
                                 <p class="text-sm text-slate-400 mb-4">Ada masalah dengan akunmu? Ajukan klaim sebelum garansi berakhir.</p>
                                 <a href="{{ $waClaim }}" target="_blank" rel="noopener"
-                                   class="inline-flex items-center justify-center gap-2 bg-green-600 hover:bg-green-500 text-white px-7 py-3.5 rounded-full font-bold transition shadow-lg shadow-green-900/30">
+                                   class="inline-flex items-center justify-center gap-2 bg-green-700 hover:bg-green-600 text-white px-7 py-3.5 rounded-full font-bold transition">
                                     <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654z"/></svg>
                                     Klaim Garansi via WhatsApp
                                 </a>

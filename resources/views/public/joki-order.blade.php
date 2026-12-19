@@ -131,7 +131,7 @@
                     Total harga pesananmu sedang ditentukan admin. Hubungi admin lewat WhatsApp, nanti total dan QRIS akan tampil di halaman ini.
                 </p>
                 <a href="{{ $waPrice }}" target="_blank" rel="noopener"
-                   class="inline-flex items-center justify-center mt-4 px-6 py-3 rounded-full bg-green-500 hover:bg-green-400 text-white font-bold text-sm transition">Chat Admin</a>
+                   class="inline-flex items-center justify-center mt-4 px-6 py-3 rounded-full bg-green-700 hover:bg-green-600 text-white font-bold text-sm transition">Chat Admin</a>
             @else
                 <p class="text-xs text-slate-400 mt-3">Total yang harus dibayar</p>
                 <div class="flex flex-wrap items-center gap-3 mt-1">
@@ -155,7 +155,7 @@
                 @endif
 
                 <a href="{{ $waProof }}" target="_blank" rel="noopener"
-                   class="inline-flex items-center justify-center mt-5 px-6 py-3 rounded-full bg-green-500 hover:bg-green-400 text-white font-bold text-sm transition">Kirim bukti bayar via WhatsApp</a>
+                   class="inline-flex items-center justify-center mt-5 px-6 py-3 rounded-full bg-green-700 hover:bg-green-600 text-white font-bold text-sm transition">Kirim bukti bayar via WhatsApp</a>
             @endif
         </div>
     @endif

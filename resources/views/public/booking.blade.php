@@ -139,7 +139,7 @@
                 </ol>
 
                 <div class="mt-5 flex flex-col sm:flex-row gap-3">
-                    <a href="{{ $waProof }}" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 bg-green-600 hover:bg-green-500 text-white font-bold px-6 py-3 rounded-full transition">Kirim Bukti Transfer</a>
+                    <a href="{{ $waProof }}" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 bg-green-700 hover:bg-green-600 text-white font-bold px-6 py-3 rounded-full transition">Kirim Bukti Transfer</a>
                     <a href="{{ $waPay }}" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 bg-white/5 hover:bg-white/10 border border-white/10 text-white font-semibold px-6 py-3 rounded-full transition">Bayar lewat rekening bank? Tanya admin</a>
                 </div>
             @else
@@ -150,7 +150,7 @@
             </ol>
 
             <div class="mt-5 flex flex-col sm:flex-row gap-3">
-                <a href="{{ $waPay }}" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 bg-green-600 hover:bg-green-500 text-white font-bold px-6 py-3 rounded-full transition">Minta Info Pembayaran</a>
+                <a href="{{ $waPay }}" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 bg-green-700 hover:bg-green-600 text-white font-bold px-6 py-3 rounded-full transition">Minta Info Pembayaran</a>
                 <a href="{{ $waProof }}" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 bg-white/5 hover:bg-white/10 border border-white/10 text-white font-semibold px-6 py-3 rounded-full transition">Kirim Bukti Transfer</a>
             </div>
             @endif
@@ -158,7 +158,7 @@
 
         {{-- Bar tetap di bawah (HP): pembeli yang kembali dari aplikasi bank langsung melihat tombol kirim bukti --}}
         <div class="sm:hidden fixed inset-x-0 bottom-0 z-40 border-t border-white/10 bg-slate-950/95 px-4 pt-3" style="padding-bottom: calc(env(safe-area-inset-bottom, 0px) + .75rem)">
-            <a href="{{ $waProof }}" target="_blank" rel="noopener" class="flex items-center justify-center gap-2 w-full bg-green-600 active:bg-green-500 text-white font-bold py-3.5 rounded-full">
+            <a href="{{ $waProof }}" target="_blank" rel="noopener" class="flex items-center justify-center gap-2 w-full bg-green-700 active:bg-green-600 text-white font-bold py-3.5 rounded-full">
                 Sudah transfer? Kirim bukti
             </a>
         </div>
@@ -169,7 +169,7 @@
             <p class="font-display font-extrabold text-2xl text-white mt-1" {!! $booking->countdownAttrs('Lunasi dalam ', 'Waktu habis') !!}>{{ $booking->deadlineLabel() }}</p>
             <p class="text-xs text-emerald-100/70 mt-1">Data akun (Gmail, nomor proteksi, dll.) baru bisa diganti ke milikmu setelah lunas. Lunasi sisa {{ $rp($booking->remaining()) }} sebelum {{ $booking->deadlineLabel() }}. Perlu waktu tambahan? Hubungi admin sebelum batas waktu habis.</p>
             <div class="mt-5">
-                <a href="{{ $waPelunasan }}" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 bg-green-600 hover:bg-green-500 text-white font-bold px-6 py-3 rounded-full transition">Lunasi via WhatsApp</a>
+                <a href="{{ $waPelunasan }}" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 bg-green-700 hover:bg-green-600 text-white font-bold px-6 py-3 rounded-full transition">Lunasi via WhatsApp</a>
             </div>
         </div>
 
