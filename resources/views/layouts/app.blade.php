@@ -9,31 +9,11 @@
     @include('layouts.partials.favicon')
     @include('layouts.partials.csrf-refresh')
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="preload" href="{{ asset('fonts/inter-latin-wght-normal.woff2') }}" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="{{ asset('fonts/nunito-latin-wght-normal.woff2') }}" as="font" type="font/woff2" crossorigin>
 
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        midnight: '#020617',
-                        ink: '#0b1220',
-                        royal: '#0645AD',
-                        electric: '#3b82f6',
-                    },
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                        display: ['Nunito', 'Inter', 'sans-serif'],
-                    },
-                }
-            }
-        }
-    </script>
 
-    <script src="//unpkg.com/alpinejs" defer></script>
+    <script src="{{ asset('js/alpine.min.js') }}" defer></script>
     <style>
         [x-cloak] { display: none !important; }
         body {
@@ -81,6 +61,15 @@
         @media (max-width: 767px) {
             #pwaInstallBtn { bottom: calc(5rem + env(safe-area-inset-bottom, 0px)) !important; }
         }
+    </style>
+    <link rel="stylesheet" href="{{ asset('css/tw-public.css') }}?v={{ @filemtime(public_path('css/tw-public.css')) }}">
+    {{-- Font cadangan dengan ukuran disamakan ke Inter/Nunito, supaya teks tidak "melompat" saat font asli selesai dimuat (menekan CLS).
+         Harus ditaruh SETELAH tw-public.css agar menimpa font-family bawaannya. --}}
+    <style>
+        @font-face { font-family: 'Inter Fallback'; src: local('Arial'), local('Liberation Sans'), local('Helvetica'); size-adjust: 107.57%; ascent-override: 90.06%; descent-override: 22.42%; line-gap-override: 0%; }
+        @font-face { font-family: 'Nunito Fallback'; src: local('Arial'), local('Liberation Sans'), local('Helvetica'); size-adjust: 98.44%; ascent-override: 102.71%; descent-override: 35.86%; line-gap-override: 0%; }
+        html { font-family: Inter, 'Inter Fallback', sans-serif; }
+        .font-display { font-family: Nunito, 'Nunito Fallback', Inter, 'Inter Fallback', sans-serif; }
     </style>
 </head>
 <body class="antialiased min-h-screen flex flex-col pb-[calc(3.75rem+env(safe-area-inset-bottom,0px))] md:pb-0 selection:bg-electric selection:text-white">

@@ -8,41 +8,8 @@
     @include('layouts.partials.favicon')
     @include('layouts.partials.csrf-refresh')
     @include('layouts.partials.pwa')
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        midnight: '#020617',
-                        royal: '#0645AD',
-                        electric: '#3b82f6',
-                        brand: { 300: '#93c5fd', 400: '#60a5fa', 500: '#3b82f6', 600: '#0645AD', 950: '#0b1220' },
-                    },
-                    fontFamily: { sans: ['Inter', 'sans-serif'], display: ['Nunito', 'Inter', 'sans-serif'] }
-                }
-            }
-        }
-    </script>
-    <style type="text/tailwindcss">
-        html, body { max-width: 100%; overflow-x: clip; }
-        body { background-color: #020617; color: #e2e8f0; font-family: 'Inter', sans-serif; }
-        .font-display { letter-spacing: -0.01em; }
-        .glass { background: rgba(15, 23, 42, 0.4); backdrop-filter: blur(16px); border: 1px solid rgba(255, 255, 255, 0.08); }
-        .glass-strong { background: rgba(15, 23, 42, 0.8); backdrop-filter: blur(24px); border: 1px solid rgba(255, 255, 255, 0.08); }
-        .glass-panel { background: rgba(15, 23, 42, 0.5); backdrop-filter: blur(16px); border: 1px solid rgba(255, 255, 255, 0.08); }
-        .sidebar-link { @apply flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm text-slate-400 border border-transparent hover:text-white hover:bg-white/5 transition-all; }
-        .sidebar-link.active { @apply bg-electric/10 text-electric border-electric/20 font-medium; }
-        .custom-scrollbar::-webkit-scrollbar { width: 5px; }
-        .custom-scrollbar::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 10px; }
-        ::-webkit-scrollbar { width: 6px; height: 6px; }
-        ::-webkit-scrollbar-track { background: #020617; }
-        ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 10px; }
-        ::-webkit-scrollbar-thumb:hover { background: #3b82f6; }
-    </style>
+    <link rel="preload" href="{{ asset('fonts/inter-latin-wght-normal.woff2') }}" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="{{ asset('fonts/nunito-latin-wght-normal.woff2') }}" as="font" type="font/woff2" crossorigin>
     <style>
         /* ===== Penyempurnaan tampilan HP ===== */
         html { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; }
@@ -68,6 +35,7 @@
         #drawerSheet { transition: transform .22s ease-out; }
         #drawerBackdrop { transition: opacity .22s ease-out; }
     </style>
+    <link rel="stylesheet" href="{{ asset('css/tw-admin.css') }}?v={{ @filemtime(public_path('css/tw-admin.css')) }}">
 </head>
 <body class="antialiased min-h-screen selection:bg-electric selection:text-white">
 
@@ -208,7 +176,7 @@
     <aside class="hidden lg:flex flex-col fixed inset-y-0 left-0 w-72 glass-strong border-r border-white/5 z-40">
         <div class="p-6 flex items-center gap-3 border-b border-white/5">
             <div class="relative w-11 h-11 shrink-0 flex items-center justify-center bg-white rounded-xl overflow-hidden shadow-lg shadow-electric/20">
-                <img src="{{ asset('images/logo.png') }}" class="w-10 h-10 object-contain" alt="EHANZSTORE"
+                <img src="{{ asset('images/logo-96.webp') }}" class="w-10 h-10 object-contain" alt="EHANZSTORE"
                      onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">
                 <div class="hidden absolute inset-0 bg-electric text-white font-display font-bold text-xl items-center justify-center">E</div>
             </div>
@@ -276,7 +244,7 @@
                     style="padding-top: calc(env(safe-area-inset-top, 0px) + .75rem)">
                 <div class="flex items-center gap-3">
                     <div class="w-9 h-9 shrink-0 flex items-center justify-center bg-white rounded-lg overflow-hidden">
-                        <img src="{{ asset('images/logo.png') }}" class="w-8 h-8 object-contain" alt="" onerror="this.style.display='none'">
+                        <img src="{{ asset('images/logo-96.webp') }}" class="w-8 h-8 object-contain" alt="" onerror="this.style.display='none'">
                     </div>
                     <div class="min-w-0 flex-1">
                         <p class="text-[10px] uppercase tracking-widest text-slate-500 leading-none">{{ $brand }}</p>

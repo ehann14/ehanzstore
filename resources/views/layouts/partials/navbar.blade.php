@@ -16,7 +16,7 @@
             <!-- Logo -->
             <a href="{{ route('home') }}" class="group flex items-center gap-3 shrink-0">
                 <div class="relative w-10 h-10 sm:w-12 sm:h-12 flex items-center justify-center bg-white rounded-2xl overflow-hidden shadow-lg ring-2 ring-white/10 group-hover:ring-electric/60 transition">
-                    <img src="{{ asset('images/logo.png') }}" alt="EHANZSTORE" class="w-9 h-9 object-contain"
+                    <img src="{{ asset('images/logo-96.webp') }}" alt="EHANZSTORE" width="36" height="36" decoding="async" class="w-9 h-9 object-contain"
                          onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">
                     <div class="hidden absolute inset-0 bg-electric text-white font-display font-bold text-xl items-center justify-center">E</div>
                 </div>

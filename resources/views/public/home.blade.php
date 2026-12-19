@@ -2,6 +2,13 @@
 
 @section('title', 'EHANZSTORE.ID - Jual Beli Akun Clash of Clans Terpercaya')
 
+{{-- Preload gambar banner pertama (calon elemen LCP) supaya mulai diunduh sejak HTML dibaca, bukan menunggu CSS selesai --}}
+@push('meta')
+    @if($banners->count())
+        <link rel="preload" as="image" href="{{ $banners->first()->image_url }}" fetchpriority="high">
+    @endif
+@endpush
+
 @section('content')
 
     {{-- ===================== BANNER SLIDER (CLEAN & SMOOTH) ===================== --}}
@@ -27,11 +34,13 @@
                             <{{ $tag }} {!! $attrs !!} class="shrink-0 w-full h-full relative block overflow-hidden {{ $banner->link_url ? 'cursor-pointer' : '' }}">
                                 {{-- Latar blur: mengisi ruang kosong di HP supaya banner tampil utuh, tidak terpotong --}}
                                 <img src="{{ $banner->image_url }}" alt="" aria-hidden="true"
-                                     loading="{{ $i === 0 ? 'eager' : 'lazy' }}" draggable="false"
+                                     loading="lazy" fetchpriority="low" decoding="async" draggable="false"
                                      class="md:hidden absolute inset-0 w-full h-full object-cover scale-125 blur-2xl opacity-60 select-none pointer-events-none">
                                 <img src="{{ $banner->image_url }}"
                                      alt="{{ $banner->title }}"
                                      loading="{{ $i === 0 ? 'eager' : 'lazy' }}"
+                                     @if($i === 0) fetchpriority="high" @endif
+                                     decoding="async"
                                      draggable="false"
                                      class="relative z-[1] w-full h-full object-contain md:object-cover object-center select-none pointer-events-none">
                             </{{ $tag }}>
@@ -90,7 +99,7 @@
                 @foreach($perks as $p)
                     <div class="flex items-center gap-2.5 sm:gap-3 rounded-xl bg-white/[0.03] border border-white/5 px-3 sm:px-4 py-2.5 sm:py-3 hover:bg-white/[0.06] transition-colors">
                         <span class="w-8 h-8 sm:w-9 sm:h-9 shrink-0 rounded-lg bg-white flex items-center justify-center">
-                            <img src="{{ asset($p['logo']) }}" alt="{{ $p['t'] }}" class="w-5 h-5 sm:w-6 sm:h-6 object-contain">
+                            <img src="{{ asset($p['logo']) }}" alt="{{ $p['t'] }}" width="24" height="24" loading="lazy" decoding="async" class="w-5 h-5 sm:w-6 sm:h-6 object-contain">
                         </span>
                         <div class="min-w-0">
                             <p class="text-[13px] sm:text-sm font-semibold text-white leading-tight">{{ $p['t'] }}</p>

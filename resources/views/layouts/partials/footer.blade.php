@@ -5,7 +5,7 @@
         <div class="md:col-span-1">
             <div class="flex items-center gap-3 mb-5">
                 <div class="w-11 h-11 bg-white rounded-2xl flex items-center justify-center overflow-hidden">
-                    <img src="{{ asset('images/logo.png') }}" alt="EHANZSTORE.ID" class="w-9 h-9 object-contain">
+                    <img src="{{ asset('images/logo-96.webp') }}" alt="EHANZSTORE.ID" class="w-9 h-9 object-contain">
                 </div>
                 <span class="font-display font-extrabold text-white text-xl">EHANZSTORE</span>
             </div>

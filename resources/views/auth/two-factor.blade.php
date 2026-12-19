@@ -10,27 +10,8 @@
     @include('layouts.partials.pwa')
 
     <!-- Fonts & Tailwind -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        brand: {
-                            500: '#3b82f6',
-                            600: '#2563eb',
-                            900: '#0f172a',
-                            950: '#020617',
-                        }
-                    },
-                    fontFamily: { sans: ['Inter', 'sans-serif'], display: ['Nunito', 'Inter', 'sans-serif'] }
-                }
-            }
-        }
-    </script>
+    <link rel="preload" href="{{ asset('fonts/inter-latin-wght-normal.woff2') }}" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="{{ asset('fonts/nunito-latin-wght-normal.woff2') }}" as="font" type="font/woff2" crossorigin>
     <style>
         body { font-family: 'Inter', sans-serif; }
         .font-display { letter-spacing: -0.01em; }
@@ -40,6 +21,7 @@
             border: 1px solid rgba(255, 255, 255, 0.08);
         }
     </style>
+    <link rel="stylesheet" href="{{ asset('css/tw-auth.css') }}?v={{ @filemtime(public_path('css/tw-auth.css')) }}">
 </head>
 <body class="bg-brand-950 min-h-screen flex items-center justify-center p-4 relative overflow-hidden">
 
@@ -48,7 +30,7 @@
     <div class="w-full max-w-md relative z-10" x-data="{ recovery: false }">
         <div class="text-center mb-8">
             <div class="w-20 h-20 mx-auto mb-4 flex items-center justify-center bg-white rounded-2xl overflow-hidden shadow-lg shadow-blue-500/20">
-                <img src="{{ asset('images/logo.png') }}" alt="EHANZ Logo" class="w-[72px] h-[72px] object-contain">
+                <img src="{{ asset('images/logo-160.webp') }}" alt="EHANZ Logo" class="w-[72px] h-[72px] object-contain">
             </div>
             <h1 class="font-display text-2xl font-bold text-white">Verifikasi Dua Langkah</h1>
             <p class="text-slate-400 text-sm mt-2" x-show="!recovery">Buka aplikasi authenticator di HP Anda, lalu masukkan kode 6 digit.</p>
@@ -110,7 +92,7 @@
         </p>
     </div>
 
-    <script src="https://unpkg.com/alpinejs@3.14.8/dist/cdn.min.js" defer></script>
+    <script src="{{ asset('js/alpine.min.js') }}" defer></script>
     <style>[x-cloak]{display:none !important}</style>
 </body>
 </html>

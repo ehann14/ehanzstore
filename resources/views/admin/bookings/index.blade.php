@@ -332,5 +332,5 @@
 
 @push('scripts')
     <style>[x-cloak] { display: none !important; }</style>
-    <script src="//unpkg.com/alpinejs" defer></script>
+    <script src="{{ asset('js/alpine.min.js') }}" defer></script>
 @endpush
