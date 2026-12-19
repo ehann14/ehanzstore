@@ -34,4 +34,19 @@ return [
         'decay_seconds' => (int) env('TWO_FACTOR_DECAY_SECONDS', 900),
     ],
 
+    /*
+    |--------------------------------------------------------------------------
+    | HSTS (Strict-Transport-Security)
+    |--------------------------------------------------------------------------
+    | include_subdomains : true = semua subdomain (cpanel., webmail., mail., dst) ikut dipaksa HTTPS.
+    |                      Nyalakan HANYA kalau semua subdomain sudah punya sertifikat HTTPS yang valid.
+    | preload            : true = tambahkan "preload" (butuh include_subdomains = true).
+    |                      Mendaftar ke daftar preload browser sulit dibatalkan, jadi nyalakan dengan sadar.
+    | Dua opsi ini yang diminta audit "Use a strong HSTS policy" di PageSpeed.
+    */
+    'hsts' => [
+        'include_subdomains' => (bool) env('HSTS_INCLUDE_SUBDOMAINS', false),
+        'preload'            => (bool) env('HSTS_PRELOAD', false),
+    ],
+
 ];

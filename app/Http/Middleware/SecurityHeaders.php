@@ -48,6 +48,8 @@ class SecurityHeaders
         $headers->set('X-Content-Type-Options', 'nosniff');
         $headers->set('X-Frame-Options', 'SAMEORIGIN');
         $headers->set('Referrer-Policy', 'strict-origin-when-cross-origin');
+        // Isolasi origin: jendela dari situs lain tidak bisa memegang referensi ke halaman kita.
+        $headers->set('Cross-Origin-Opener-Policy', 'same-origin');
         $headers->set(
             'Permissions-Policy',
             'camera=(), microphone=(), geolocation=(), payment=(), usb=(), '
@@ -59,8 +61,20 @@ class SecurityHeaders
         }
 
         if ($request->isSecure()) {
-            // 1 tahun. Tanpa includeSubDomains/preload supaya subdomain lain tidak ikut terkunci.
-            $headers->set('Strict-Transport-Security', 'max-age=31536000');
+            // 1 tahun. includeSubDomains/preload bawaannya MATI supaya subdomain lain (cpanel, webmail, dll)
+            // tidak ikut terkunci HTTPS. Nyalakan lewat .env (lihat config/security.php) bila semua subdomain sudah HTTPS.
+            $hsts = 'max-age=31536000';
+
+            if (config('security.hsts.include_subdomains')) {
+                $hsts .= '; includeSubDomains';
+
+                // "preload" hanya sah bersama includeSubDomains.
+                if (config('security.hsts.preload')) {
+                    $hsts .= '; preload';
+                }
+            }
+
+            $headers->set('Strict-Transport-Security', $hsts);
         }
 
         // Jangan bocorkan versi PHP.
